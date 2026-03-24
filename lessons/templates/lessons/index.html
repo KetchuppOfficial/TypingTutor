@@ -1,0 +1,65 @@
+{% extends 'lessons/base.html' %}
+
+{% block content %}
+<div class="hero">
+    <h2>Добро пожаловать в Typing Tutor!</h2>
+    <p>Тренажёр для обучения слепой десятипальцевой печати</p>
+</div>
+
+<div class="stats-overview">
+    <div class="stat-card">
+        <div class="stat-icon">📚</div>
+        <div class="stat-number">{{ total_lessons }}</div>
+        <div class="stat-label">Всего уроков</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon">🎯</div>
+        <div class="stat-number">{{ total_practices }}</div>
+        <div class="stat-label">Практик пройдено</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon">⚡</div>
+        <div class="stat-number">{{ avg_speed }}</div>
+        <div class="stat-label">Средняя скорость (зн/мин)</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon">❌</div>
+        <div class="stat-number">{{ total_errors }}</div>
+        <div class="stat-label">Всего ошибок</div>
+    </div>
+</div>
+
+{% if best_result %}
+<div class="record-card">
+    <h3>🏆 Рекорд скорости</h3>
+    <p class="record-speed">{{ best_result.speed }} зн/мин</p>
+    <p class="record-lesson">на уроке "{{ best_result.lesson.title }}"</p>
+</div>
+{% endif %}
+
+<div class="quick-actions">
+    <a href="{% url 'lessons:lesson_list' %}" class="btn btn-large btn-secondary    ">Начать тренировку</a>
+    <a href="{% url 'lessons:add_lesson' %}" class="btn btn-large btn-secondary">Создать урок</a>
+</div>
+
+<div class="info-section">
+    <h3>Как это работает?</h3>
+    <div class="steps">
+        <div class="step">
+            <div class="step-number">1</div>
+            <h4>Выберите урок</h4>
+            <p>Выберите подходящий по сложности урок из списка</p>
+        </div>
+        <div class="step">
+            <div class="step-number">2</div>
+            <h4>Печатайте текст</h4>
+            <p>Введите текст в поле, стараясь не смотреть на клавиатуру</p>
+        </div>
+        <div class="step">
+            <div class="step-number">3</div>
+            <h4>Получите результат</h4>
+            <p>Узнайте скорость печати и количество ошибок</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

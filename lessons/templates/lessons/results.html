@@ -1,0 +1,71 @@
+{% extends 'lessons/base.html' %}
+
+{% block content %}
+<h2>Статистика и результаты</h2>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-icon">🎯</div>
+        <div class="stat-number">{{ total_practices }}</div>
+        <div class="stat-label">Всего практик</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon">⚡</div>
+        <div class="stat-number">{{ avg_speed }}</div>
+        <div class="stat-label">Средняя скорость (зн/мин)</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon">❌</div>
+        <div class="stat-number">{{ total_errors }}</div>
+        <div class="stat-label">Всего ошибок</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon">🏆</div>
+        <div class="stat-number">{{ best_speed.speed|default:0 }}</div>
+        <div class="stat-label">Рекорд скорости</div>
+        {% if best_speed %}
+            <small>{{ best_speed.lesson.title }}</small>
+        {% endif %}
+    </div>
+</div>
+
+{% if worst_lesson %}
+<div class="warning-card">
+    <h4>Самый сложный урок</h4>
+    <p>"{{ worst_lesson.lesson__title }}" — средняя ошибок: {{ worst_lesson.avg_errors|floatformat:1 }}</p>
+</div>
+{% endif %}
+
+<h2>Последние результаты</h2 >
+{% if results %}
+    <div class="table-responsive">
+        <table class="results-table">
+            <thead>
+                <tr>
+                    <th>Урок</th>
+                    <th>Сложность</th>
+                    <th>Ошибки</th>
+                    <th>Скорость (зн/мин)</th>
+                    <th>Дата</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for result in results %}
+                    <tr>
+                        <td><strong>{{ result.lesson.title }}</strong></td>
+                        <td><span class="difficulty-small {{ result.lesson.difficulty }}">{{ result.lesson.get_difficulty_display }}</span></td>
+                        <td class="{% if result.errors > 10 %}error-high{% endif %}">{{ result.errors }}</td>
+                        <td class="{% if result.speed > 200 %}speed-high{% endif %}">{{ result.speed }}</td>
+                        <td>{{ result.created_at|date:"d.m.Y H:i" }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% else %}
+    <div class="empty-state">
+        <p>Пока нет результатов</p>
+        <a href="{% url 'lessons:lesson_list' %}" class="btn btn-primary">Начать первую практику</a>
+    </div>
+{% endif %}
+{% endblock %}

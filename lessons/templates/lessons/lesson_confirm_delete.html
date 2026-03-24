@@ -1,0 +1,20 @@
+{% extends 'lessons/base.html' %}
+
+{% block content %}
+<div class="delete-confirm">
+    <h2>Удаление урока</h2>
+
+    <div class="warning-box">
+        <p>Вы уверены, что хотите удалить урок <strong>"{{ lesson.title }}"</strong>?</p>
+        <p class="warning-text">⚠️ Это действие нельзя отменить. Все результаты практики по этому уроку также будут удалены.</p>
+    </div>
+
+    <form method="post">
+        {% csrf_token %}
+        <div class="form-actions">
+            <button type="submit" class="btn btn-danger">✅ Да, удалить</button>
+            <a href="{% url 'lessons:lesson_list' %}" class="btn btn-secondary">❌ Отмена</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

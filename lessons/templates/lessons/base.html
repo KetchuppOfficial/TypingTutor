@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⌨️ Typing Tutor - Тренажёр слепой печати</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'lessons/style.css' %}">
+</head>
+<body>
+    <nav>
+        <div class="container">
+            <div class="logo">
+                <h1>Typing Tutor</h1>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="{% url 'lessons:index' %}">Главная</a></li>
+                <li><a href="{% url 'lessons:lesson_list' %}">Уроки</a></li>
+                <li><a href="{% url 'lessons:add_lesson' %}">Добавить урок</a></li>
+                <li><a href="{% url 'lessons:results' %}">Результаты</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        <div class="container">
+            {% if messages %}
+                <div class="messages">
+                    {% for message in messages %}
+                        <div class="alert alert-{{ message.tags|default:'success' }}">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            {% block content %}
+            {% endblock %}
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>© 2026 Typing Tutor - Учитесь печатать быстро и без ошибок!</p>
+        </div>
+    </footer>
+</body>
+</html>

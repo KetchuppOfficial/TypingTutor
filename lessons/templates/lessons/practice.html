@@ -1,0 +1,85 @@
+{% extends 'lessons/base.html' %}
+{% load static %}
+
+{% block content %}
+<h2>Практика. {{ lesson.title }}</h2>
+
+<div class="practice-layout">
+    <div class="practice-main">
+        <div class="original-text-card">
+            <h3>Текст для печати:</h3>
+            <div class="text-to-type" id="originalText">{{ lesson.text }}</div>
+            <div class="text-info">
+                <span>Длина: {{ lesson.text|length }} символов</span>
+                <span>Сложность: {{ lesson.get_difficulty_display }}</span>
+            </div>
+        </div>
+
+        <div class="typing-area">
+            <form method="post" id="practiceForm">
+                {% csrf_token %}
+
+                <div class="form-group">
+                    <label for="{{ form.typed_text.id_for_label }}">
+                        Введите текст здесь:
+                    </label>
+                    {{ form.typed_text }}
+                    {% if form.typed_text.errors %}
+                        <div class="error-message">
+                            {% for error in form.typed_text.errors %}
+                                {{ error }}
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                </div>
+
+                <div class="progress-indicator">
+                    <div>Прогресс: <span id="progressPercent">0</span>%</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">✅ Проверить</button>
+                    <a href="{% url 'lessons:lesson_list' %}" class="btn btn-secondary">📚 К списку уроков</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div class="keyboard-container">
+    <div class="keyboard-wrapper">
+        <div id="keyboard"></div>
+    </div>
+</div>
+
+<script src="{% static 'lessons/keyboard.js' %}"></script>
+<script>
+    const textarea = document.querySelector('.practice-textarea');
+    const originalText = document.querySelector('#originalText').textContent;
+    const progressPercent = document.getElementById('progressPercent');
+    const progressFill = document.getElementById('progressFill');
+
+    if (textarea) {
+        textarea.addEventListener('input', function() {
+            const typed = this.value;
+            const percent = Math.min(100, Math.floor((typed.length / originalText.length) * 100));
+            progressPercent.textContent = percent;
+            progressFill.style.width = percent + '%';
+
+            // Обновляем подсветку следующей клавиши
+            const nextChar = originalText[typed.length];
+            if (window.keyboardVisualizer) {
+                window.keyboardVisualizer.setNextChar(nextChar || '');
+            }
+        });
+
+        // Сброс прогресса при загрузке
+        textarea.value = '';
+        progressPercent.textContent = '0';
+        progressFill.style.width = '0%';
+    }
+</script>
+{% endblock %}
