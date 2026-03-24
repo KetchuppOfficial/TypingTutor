@@ -1,0 +1,5 @@
+db.sqlite3
+lessons/migrations/
+__pycache__/
+.venv/
+.mypy_cache/
