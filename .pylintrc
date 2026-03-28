@@ -1,0 +1,2 @@
+[MASTER]
+init-hook='import os; os.environ.setdefault("DJANGO_SETTINGS_MODULE", "typing_tutor.settings")'
