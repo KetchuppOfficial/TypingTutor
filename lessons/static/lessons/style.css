@@ -533,6 +533,21 @@ main {
     50% { box-shadow: 0 0 20px rgba(76, 175, 80, 0.8); }
 }
 
+.finger-legend {
+    background: white;
+    border-radius: 15px;
+    padding: 15px;
+    margin: 15px 0;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.finger-legend h3 {
+    text-align: center;
+    margin-bottom: 15px;
+    color: #333;
+    font-size: 1.1rem;
+}
+
 .legend-items {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -777,6 +792,72 @@ footer {
 
 ::-webkit-scrollbar-thumb:hover {
     background: #764ba2;
+}
+
+.finger-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.finger-table th {
+    background: var(--gradient-primary);
+    color: white;
+    padding: 12px;
+    font-size: 1rem;
+    text-align: center;
+    font-weight: 500;
+}
+
+.finger-table td {
+    padding: 8px;
+    border-bottom: 1px solid #eee;
+    vertical-align: top;
+    width: 50%;
+}
+
+.finger-table tr:last-child td {
+    border-bottom: none;
+}
+
+.finger-table .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 8px;
+    background: #f8f9fa;
+    border-radius: 8px;
+    transition: transform 0.2s;
+}
+
+.finger-table .legend-item:hover {
+    transform: translateX(5px);
+    background: #e9ecef;
+}
+
+.finger-table .legend-color {
+    width: 30px;
+    height: 30px;
+    border-radius: 6px;
+    flex-shrink: 0;
+}
+
+.finger-table .legend-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.finger-table .legend-info strong {
+    font-size: 13px;
+    margin-bottom: 2px;
+    color: #333;
+}
+
+.finger-table .legend-info small {
+    font-size: 10px;
+    color: #666;
 }
 
 .thumb-row td {

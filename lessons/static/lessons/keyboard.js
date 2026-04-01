@@ -148,8 +148,92 @@ function createKeyboard() {
     }
 }
 
+function addFingerLegend() {
+    const legendContainer = document.getElementById('finger-legend');
+    if (!legendContainer) return;
+
+    legendContainer.innerHTML = '';
+
+    const title = document.createElement('h3');
+    title.innerHTML = 'Соответствие цветов и пальцев';
+    legendContainer.appendChild(title);
+
+    const table = document.createElement('table');
+    table.className = 'finger-table';
+
+    const thead = document.createElement('thead');
+    thead.innerHTML = `
+        <tr>
+            <th>Левая рука</th>
+            <th>Правая рука</th>
+        </tr>
+    `;
+    table.appendChild(thead);
+
+    const tbody = document.createElement('tbody');
+
+    const leftFingers = [
+        { zone: 'pinky_left', name: 'Мизинец' },
+        { zone: 'ring_left', name: 'Безымянный' },
+        { zone: 'middle_left', name: 'Средний' },
+        { zone: 'index_left', name: 'Указательный' }
+    ];
+
+    const rightFingers = [
+        { zone: 'index_right', name: 'Указательный' },
+        { zone: 'middle_right', name: 'Средний' },
+        { zone: 'ring_right', name: 'Безымянный' },
+        { zone: 'pinky_right', name: 'Мизинец' }
+    ];
+
+    const maxRows = Math.max(leftFingers.length, rightFingers.length);
+    for (let i = 0; i < maxRows; i++) {
+        const row = document.createElement('tr');
+
+        const leftCell = document.createElement('td');
+        if (leftFingers[i]) {
+            const zone = leftFingers[i].zone;
+            const color = fingerColors[zone];
+            leftCell.innerHTML = `
+                <div class="legend-item">
+                    <div class="legend-color" style="background: ${color};"></div>
+                    <div class="legend-info">
+                        <strong>${leftFingers[i].name}</strong>
+                    </div>
+                </div>
+            `;
+        } else {
+            leftCell.innerHTML = '';
+        }
+
+        const rightCell = document.createElement('td');
+        if (rightFingers[i]) {
+            const zone = rightFingers[i].zone;
+            const color = fingerColors[zone];
+            rightCell.innerHTML = `
+                <div class="legend-item">
+                    <div class="legend-color" style="background: ${color};"></div>
+                    <div class="legend-info">
+                        <strong>${rightFingers[i].name}</strong>
+                    </div>
+                </div>
+            `;
+        } else {
+            rightCell.innerHTML = '';
+        }
+
+        row.appendChild(leftCell);
+        row.appendChild(rightCell);
+        tbody.appendChild(row);
+    }
+
+    table.appendChild(tbody);
+    legendContainer.appendChild(table);
+}
+
 document.addEventListener('DOMContentLoaded', () => {
     createKeyboard();
+    addFingerLegend();
 
     const typingArea = document.querySelector('.practice-textarea');
     if (typingArea) {
@@ -181,3 +265,4 @@ document.addEventListener('DOMContentLoaded', () => {
 
 window.keyboardVisualizer = new KeyboardVisualizer();
 window.createKeyboard = createKeyboard;
+window.addFingerLegend = addFingerLegend;
