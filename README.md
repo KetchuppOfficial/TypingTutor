@@ -33,3 +33,8 @@ python3 -m venv .venv
 ```bash
 .venv/bin/python3 manage.py runserver
 ```
+
+## Some pictures
+
+![frontal](/images/frontal.png)
+![list](/images/lessons_list.png)
