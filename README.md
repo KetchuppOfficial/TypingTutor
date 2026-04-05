@@ -8,7 +8,7 @@ overlord.
 ### Clone the repository
 
 ```bash
-git clone ...
+git clone https://github.com/KetchuppOfficial/TypingTutor.git
 ```
 
 ### Create a virtual environment and install dependencies
