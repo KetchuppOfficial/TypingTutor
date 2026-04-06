@@ -76,7 +76,7 @@ class PracticeForm(forms.Form):
         self.errors_count = 0
 
     def clean_typed_text(self):
-        """Валидация и подсчёт ошибок."""
+        "Text validation and errors counting"
         typed = self.cleaned_data.get("typed_text", "")
 
         if not typed.strip():
